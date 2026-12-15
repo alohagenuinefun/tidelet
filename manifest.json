@@ -1,6 +1,6 @@
 {
   "name": "Tidelet",
-  "version": "0.24.1",
+  "version": "0.24.2",
   "new_install_prompt_erase": false,
   "new_install_improv_wait_time": 0,
   "builds": [
