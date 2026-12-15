@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update your Tidelet</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/esp-web-tools@10/dist/web/install-button.js"></script>
+<style>
+  :root { --sea:#0b2a52; --deep:#061631; --foam:#e8f6ff; --coral:#ff8a6a; --kelp:#7fe0c0; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--foam);
+         background: radial-gradient(circle at 50% -10%, #2b6fb0 0%, var(--sea) 45%, var(--deep) 100%); }
+  main { max-width: 560px; margin: 0 auto; padding: 48px 22px 64px; }
+  h1 { font-size: 34px; margin: 0 0 6px; letter-spacing: .5px; }
+  .sub { color: #a9c6e8; margin: 0 0 28px; }
+  ol { padding-left: 22px; line-height: 1.6; }
+  li { margin-bottom: 10px; }
+  .card { background: rgba(6,22,49,.65); border: 1px solid rgba(127,224,192,.25); border-radius: 18px; padding: 22px 24px; margin: 22px 0; }
+  .btn { text-align: center; margin: 26px 0 8px; }
+  esp-web-install-button button[slot="activate"] { font: inherit; font-size: 20px; font-weight: 700; color: #06213f; background: var(--kelp);
+         border: 0; border-radius: 999px; padding: 14px 34px; cursor: pointer; box-shadow: 0 6px 22px rgba(127,224,192,.35); }
+  .warn { color: var(--coral); font-weight: 600; }
+  .small { font-size: 14px; color: #a9c6e8; }
+  code { background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Update your Tidelet</h1>
+  <p class="sub">Version <span id="ver">0.18.5</span> &middot; your pet, its age and everything it has learned stay safe.</p>
+
+  <div class="card">
+    <ol>
+      <li>Use <b>Chrome</b> or <b>Edge</b> on a computer (not a phone or tablet).</li>
+      <li>Plug the Tidelet into the computer with its USB-C cable.</li>
+      <li>Click <b>Update my Tidelet</b>, pick the port that appears (it usually says <code>USB JTAG/serial</code> or <code>COM</code>), and click <b>Install</b>.</li>
+      <li>Wait for <b>Installation complete</b> (about a minute). <span class="warn">Don't unplug it while it updates.</span></li>
+      <li>Unplug it. Your pet wakes up with the new version.</li>
+    </ol>
+    <div class="btn">
+      <esp-web-install-button manifest="manifest.json">
+        <button slot="activate">Update my Tidelet</button>
+        <span slot="unsupported">This browser can't talk to USB devices. Open this page in Chrome or Edge on a computer.</span>
+        <span slot="not-allowed">This page has to be opened over https to update the Tidelet.</span>
+      </esp-web-install-button>
+    </div>
+  </div>
+
+  <p class="small">If no port shows up: try another USB cable (some only charge), or hold the button marked BOOT while plugging it in, then try again.
+  If it asks whether to erase the device, choose <b>no</b> so the pet is kept.</p>
+</main>
+</body>
+</html>
